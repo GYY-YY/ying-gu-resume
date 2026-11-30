@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="zh-CN">
+<html lang="zh-CN" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -209,6 +209,8 @@ body:not(.lang-en) .en-only{display:none!important}
 /* Education: reverse chronological rows, existing palette */
 .education-timeline{grid-template-columns:1fr;gap:12px}.education-entry{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start;padding:18px 20px;break-inside:avoid}.education-entry .badge-title{justify-self:start;margin:2px 0 0;white-space:nowrap}.education-detail h3{margin:0 0 6px;line-height:1.5;overflow-wrap:anywhere}.education-role{font-weight:700;color:var(--primary);margin:0 0 6px}.education-description{margin:0;color:var(--ink)}@media(max-width:650px){.education-entry{grid-template-columns:1fr;gap:8px;padding:15px}.education-entry .badge-title{margin:0}.education-detail h3{font-size:18px}}
 </style>
+<meta name="google" content="notranslate">
+<style>html[lang="en"] .cn-only,html[lang="zh-CN"] .en-only {display:none!important}</style>
 <link rel="stylesheet" href="/Static/css/Global.css"/><link rel="stylesheet" href="/Web/css/Global.css"/><link rel="stylesheet" href="/Web/css/XYChatGPT.css"/></head>
 <body>
 <main class="page">
@@ -280,17 +282,38 @@ body:not(.lang-en) .en-only{display:none!important}
     emailLink.href = "mailto:" + email;
   }
 })();
-</script><script>(function(){const terms=["Ying Gu","Gu Ying","顾莹"];const pattern=new RegExp("("+terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","g");const skip=new Set(["SCRIPT","STYLE","TITLE","NOSCRIPT","STRONG"]);function walk(node){if(skip.has(node.nodeName))return;if(node.nodeType===Node.TEXT_NODE){const text=node.nodeValue;pattern.lastIndex=0;if(!pattern.test(text))return;pattern.lastIndex=0;const frag=document.createDocumentFragment();let last=0;text.replace(pattern,(match,_g,index)=>{if(index>last)frag.appendChild(document.createTextNode(text.slice(last,index)));const strong=document.createElement("strong");strong.className="name-highlight";strong.textContent=match;frag.appendChild(strong);last=index+match.length;});if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));node.parentNode.replaceChild(frag,node);return;}Array.from(node.childNodes).forEach(walk);}walk(document.body);})();</script>
+</script><script>(function(){
+var pattern=/(Ying Gu|Gu Ying|顾莹)/g;
+function walk(node){
+ if(/^(SCRIPT|STYLE|TITLE|NOSCRIPT|STRONG)$/.test(node.nodeName))return;
+ if(node.nodeType===3){var value=node.nodeValue;pattern.lastIndex=0; if(!pattern.test(value))return;pattern.lastIndex=0;var frag=document.createDocumentFragment(),last=0,m;
+ while((m=pattern.exec(value))!==null){if(m.index>last)frag.appendChild(document.createTextNode(value.slice(last,m.index)));var el=document.createElement('strong');el.className='name-highlight';el.textContent=m[0];frag.appendChild(el);last=m.index+m[0].length;}
+ if(last<value.length)frag.appendChild(document.createTextNode(value.slice(last)));node.parentNode.replaceChild(frag,node);return;}
+ var children=[];for(var i=0;i<node.childNodes.length;i++)children.push(node.childNodes[i]);for(var j=0;j<children.length;j++)walk(children[j]);
+}walk(document.body);})();</script>
 <script>
-function toggleLanguage(){
-  const body = document.body;
-  const toEnglish = !body.classList.contains('lang-en');
-  body.classList.toggle('lang-en', toEnglish);
-  document.documentElement.lang = toEnglish ? 'en' : 'zh-CN';
-  document.querySelectorAll('[data-cn][data-en]').forEach(function(el){
-    el.textContent = toEnglish ? el.getAttribute('data-en') : el.getAttribute('data-cn');
-  });
+function setLanguage(lang){
+  var en = lang === 'en';
+  var body = document.body;
+  document.documentElement.setAttribute('lang', en ? 'en' : 'zh-CN');
+  if(en){body.classList.add('lang-en');}else{body.classList.remove('lang-en');}
+  var items = document.querySelectorAll('[data-cn][data-en]');
+  for(var i=0;i<items.length;i++){
+    items[i].textContent = items[i].getAttribute(en ? 'data-en' : 'data-cn');
+  }
+  var cn = document.querySelectorAll('.cn-only');
+  var eng = document.querySelectorAll('.en-only');
+  for(var j=0;j<cn.length;j++){if(en){cn[j].style.setProperty('display','none','important');}else{cn[j].style.removeProperty('display');}}
+  for(var k=0;k<eng.length;k++){if(!en){eng[k].style.setProperty('display','none','important');}else{eng[k].style.removeProperty('display');}}
 }
+function toggleLanguage(){
+  setLanguage(document.documentElement.getAttribute('lang') === 'en' ? 'zh' : 'en');
+}
+(function(){
+  var match = /(?:[?&])lang=en(?:&|$)/i.test(window.location.search);
+  setLanguage(match ? 'en' : 'zh');
+  window.addEventListener('pageshow',function(){setLanguage(document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'zh');});
+})();
 function downloadPDF(){
   window.print();
 }
